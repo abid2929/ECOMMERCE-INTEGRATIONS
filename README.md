@@ -1,6 +1,6 @@
 # E-commerce Integrations
 
-**Everything an online shop needs, connected.** A one-page sheet to the tracking, courier, payment, customer and security integrations that turn a website into a real online business in Bangladesh: what each one does, and exactly what you need to set it up.
+**Everything an online shop needs, connected.** A one-page sheet of the tracking, courier, payment, customer and security integrations that turn a website into a real online business in Bangladesh: what each one does, and exactly what you need to set it up.
 
 **Live page:** https://abid2929.github.io/ECOMMERCE-INTEGRATIONS/ &nbsp;·&nbsp; English + বাংলা
 
