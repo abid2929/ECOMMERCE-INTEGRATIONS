@@ -25,7 +25,8 @@ Each tile shows what the shop owner must prepare (account, ID, API key). Tap a t
 - All 24 integrations on one screen on PC and laptop (1366×768 and up), no scrolling
 - Tap any tile for full details
 - English / বাংলা switch (remembered; link straight to Bangla with `?lang=bn`)
-- Phone: compact two-per-row tiles; print-friendly
+- Soft aurora design with glass cards; each group has its own colour and every service its own icon
+- Phone: compact two-per-row cards; print-friendly
 - Single static `index.html`, no build step, no tracking, no external scripts except Google Fonts
 
 ## Run or host it
