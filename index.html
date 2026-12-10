@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce Integrations — what every online shop needs</title>
+<meta name="description" content="A complete list of the tracking, delivery, payment, customer and security integrations an online shop in Bangladesh needs: what each one does and what you need to set it up.">
+<meta property="og:title" content="E-commerce Integrations — what every online shop needs">
+<meta property="og:description" content="Tracking, courier, payment, customer and security integrations for online shops. What each does and what you need.">
+<meta name="theme-color" content="#0d1321">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1321; --ink2:#1d2638; --paper:#f6f4ef; --card:#ffffff; --line:#e4e0d6;
+  --muted:#5f6675; --accent:#0f766e; --accent-soft:#e3f2ef; --gold:#b7791f; --gold-soft:#fbf1df;
+  --r:18px; --shadow:0 1px 2px rgba(13,19,33,.04),0 8px 24px -12px rgba(13,19,33,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body.bn{font-family:"Hind Siliguri",Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(13,19,33,.92);backdrop-filter:blur(10px);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px;text-decoration:none;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center}
+.brand i svg{width:17px;height:17px;stroke:#fff}
+.lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#cfd6e4;font:600 13px Inter,"Hind Siliguri",sans-serif;padding:6px 13px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--ink)}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:72px 0 120px}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(20,184,166,.28),transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#7dd3c8;border:1px solid rgba(125,211,200,.35);padding:6px 12px;border-radius:999px}
+body.bn .eyebrow{letter-spacing:.3px;font-size:14px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(36px,6vw,66px);line-height:1.04;letter-spacing:-1px;margin:22px 0 18px;max-width:900px}
+body.bn h1{font-family:"Hind Siliguri",sans-serif;font-weight:700;letter-spacing:0;line-height:1.2}
+h1 em{font-style:normal;color:#5eead4}
+.lead{font-size:clamp(16px,2vw,19px);color:#c4cbd8;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;max-width:820px}
+.stat{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:600;line-height:1}
+.stat span{font-size:13.5px;color:#aab3c4}
+
+/* toolbar */
+.tools{margin-top:-64px;position:relative;z-index:2}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:46px;background:#fbfaf7}
+.search svg{width:18px;height:18px;stroke:var(--muted);flex:none}
+.search input{border:0;outline:0;background:none;font:inherit;font-size:15px;width:100%;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:500 14px Inter,"Hind Siliguri",sans-serif;cursor:pointer;color:var(--ink2);transition:.15s}
+.chip:hover{border-color:#bdb6a6}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips.status .chip.on[data-s="live"]{background:var(--accent);border-color:var(--accent)}
+.chips.status .chip.on[data-s="add"]{background:var(--gold);border-color:var(--gold)}
+.legend{width:100%;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding:2px 4px 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot.live{background:var(--accent)}.dot.add{background:var(--gold)}
+
+/* groups */
+main{padding:28px 0 40px}
+.group{padding-top:34px;scroll-margin-top:70px}
+.ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ghead .gi{display:flex;align-items:center;gap:14px}
+.gicon{width:46px;height:46px;border-radius:13px;background:var(--ink);display:grid;place-items:center;flex:none}
+.gicon svg{width:23px;height:23px;stroke:#5eead4}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(23px,3vw,30px);line-height:1.15;letter-spacing:-.3px}
+body.bn h2{font-family:"Hind Siliguri",sans-serif;font-weight:700;letter-spacing:0}
+.gsub{color:var(--muted);font-size:14.5px}
+.gcount{font-size:13px;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(13,19,33,.05),0 18px 36px -18px rgba(13,19,33,.25)}
+.ctop{display:flex;align-items:flex-start;gap:13px}
+.mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 15px Inter,sans-serif;flex:none;letter-spacing:.3px}
+.live .mono{background:var(--accent-soft);color:var(--accent)}
+.add .mono{background:var(--gold-soft);color:var(--gold)}
+.ctitle{flex:1;min-width:0}
+h3{font-size:16.5px;font-weight:650;line-height:1.3}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:5px;padding:3px 9px;border-radius:999px}
+.live .badge{background:var(--accent-soft);color:var(--accent)}
+.add .badge{background:var(--gold-soft);color:#975a16}
+.does{font-size:14.5px;color:#323a4a}
+.needs{background:#faf8f3;border:1px dashed #d9d3c5;border-radius:12px;padding:11px 13px}
+.needs b{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+body.bn .needs b{letter-spacing:0;font-size:13px}
+.needs ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.needs li{font-size:13.8px;display:flex;gap:8px;align-items:flex-start}
+.needs li:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--ink2);margin-top:8px;flex:none;opacity:.55}
+.empty{display:none;text-align:center;color:var(--muted);padding:50px 0}
+
+/* checklist */
+.prep{margin-top:56px;background:var(--ink);color:#fff;border-radius:24px;padding:38px;display:grid;grid-template-columns:1fr 1.3fr;gap:34px;position:relative;overflow:hidden}
+.prep:before{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;background:radial-gradient(closest-side,rgba(20,184,166,.25),transparent)}
+.prep h2{color:#fff}
+.prep p{color:#b9c1d0;margin-top:10px;font-size:15px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:12px;position:relative}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px 15px;font-size:14.5px;color:#dde3ee}
+.steps li i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#5eead4;color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#5eead4;color:var(--ink);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:12px;position:relative}
+.cta svg{width:18px;height:18px;stroke:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin-top:22px;text-align:center}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 40px;text-align:center;font-size:14px;color:var(--muted)}
+.credit{margin-top:10px;line-height:1.7}
+.credit .by{font-size:13px;letter-spacing:.3px}
+.credit .names{font-size:15px;color:var(--ink);font-weight:600}
+.credit .names a{text-decoration:none;border-bottom:1px solid var(--line)}
+.credit .names a:hover{border-color:var(--ink)}
+
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prep{grid-template-columns:1fr;padding:26px}
+}
+@media (max-width:560px){
+  .hero{padding:48px 0 104px}
+  .wrap{padding:0 16px}
+  .grid{grid-template-columns:1fr}
+  .ghead{flex-direction:column;align-items:flex-start;gap:6px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap}
+  .brand span{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></i><span>E-commerce Integrations</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">EN</button>
+      <button data-lang="bn">বাংলা</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow" data-t="eyebrow"></span>
+    <h1 data-t="title" data-html></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span data-t="sTotal"></span></div>
+      <div class="stat"><b id="sLive">0</b><span data-t="sLive"></span></div>
+      <div class="stat"><b id="sAdd">0</b><span data-t="sAdd"></span></div>
+      <div class="stat"><b>5</b><span data-t="sGroups"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap tools">
+  <div class="panel">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off"></label>
+    <div class="chips" id="catChips"></div>
+    <div class="chips status" id="stChips"></div>
+    <div class="legend"><span><i class="dot live"></i><em data-t="legLive" style="font-style:normal"></em></span><span><i class="dot add"></i><em data-t="legAdd" style="font-style:normal"></em></span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="groups"></div>
+  <p class="empty" id="empty" data-t="empty"></p>
+
+  <section class="prep" id="prep">
+    <div>
+      <h2 data-t="prepTitle"></h2>
+      <p data-t="prepText"></p>
+      <a class="cta" href="https://wa.me/8801775776473" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><span data-t="cta"></span></a>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+  <p class="note" data-t="note"></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> · <span data-t="foot"></span></div>
+    <div class="credit">
+      <div class="by">Designed &amp; developed by</div>
+      <div class="names"><a href="https://github.com/abid2929" target="_blank" rel="noopener">Abid Islam</a> · <a href="https://boostnixmedia.com" target="_blank" rel="noopener">Boostnix Media</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ICONS={
+  track:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  ship:'<path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  pay:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
+  chat:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
+};
+const GROUPS=[
+  {id:'track',icon:'track',en:['Tracking & Marketing','Know where buyers come from and make every ad taka count.'],bn:['ট্র্যাকিং ও মার্কেটিং','ক্রেতা কোথা থেকে আসে জানুন, বিজ্ঞাপনের প্রতিটা টাকা কাজে লাগান।']},
+  {id:'ship',icon:'ship',en:['Delivery & Courier','Send parcels to the courier from the admin panel in one click.'],bn:['ডেলিভারি ও কুরিয়ার','অ্যাডমিন প্যানেল থেকে এক ক্লিকে কুরিয়ারে পার্সেল পাঠান।']},
+  {id:'pay',icon:'pay',en:['Payment','Take advance or full payment online, safely.'],bn:['পেমেন্ট','নিরাপদে অনলাইনে অগ্রিম বা পুরো টাকা নিন।']},
+  {id:'chat',icon:'chat',en:['Customer & Communication','Reply fast, confirm orders and bring buyers back.'],bn:['কাস্টমার ও যোগাযোগ','দ্রুত উত্তর, অর্ডার কনফার্ম, আর ক্রেতাকে আবার ফিরিয়ে আনা।']},
+  {id:'shield',icon:'shield',en:['Security & Fraud Control','Stop fake orders, bots and attacks before they cost you.'],bn:['সিকিউরিটি ও ফেক অর্ডার কন্ট্রোল','ফেক অর্ডার, বট আর হ্যাকিং আগেই থামান।']}
+];
+// s: live = already set up on our sites, add = can be added on request
+const ITEMS=[
+ {g:'track',s:'live',m:'GTM',n:'Google Tag Manager',
+  en:['One place to manage every tracking code (Pixel, GA4, Ads) without touching the site code.',['Google account','GTM container ID (GTM-XXXXXXX)']],
+  bn:['সব ট্র্যাকিং কোড (Pixel, GA4, Ads) এক জায়গা থেকে চালানো, সাইটের কোডে হাত না দিয়েই।',['Google অ্যাকাউন্ট','GTM Container ID (GTM-XXXXXXX)']]},
+ {g:'track',s:'live',m:'SST',n:'Server-side Tracking',
+  en:['Sends order and visit events from the server, so ad blockers and iPhones don\'t lose your data.',['A sub-domain, e.g. track.yourshop.com','Server GTM container or our PHP endpoint','Hosting with HTTPS']],
+  bn:['অর্ডার ও ভিজিটের তথ্য সার্ভার থেকে পাঠায়, তাই অ্যাড ব্লকার বা আইফোনে ডেটা হারায় না।',['একটা সাব-ডোমেইন, যেমন track.yourshop.com','Server GTM বা আমাদের PHP endpoint','HTTPS সহ হোস্টিং']]},
+ {g:'track',s:'live',m:'FB',n:'Facebook Pixel + Conversions API',
+  en:['Tracks ViewContent, AddToCart and Purchase for Facebook and Instagram ads, from browser and server together.',['Meta Business account','Pixel ID','Conversions API access token (Events Manager)','Verified domain']],
+  bn:['Facebook ও Instagram বিজ্ঞাপনের জন্য ViewContent, AddToCart, Purchase ট্র্যাক করে, ব্রাউজার আর সার্ভার দুই দিক থেকে।',['Meta Business অ্যাকাউন্ট','Pixel ID','Conversions API Access Token (Events Manager থেকে)','ডোমেইন ভেরিফাই করা']]},
+ {g:'track',s:'live',m:'GA4',n:'Google Analytics 4',
+  en:['Full report of visitors, traffic sources, top pages and sales.',['Google account','GA4 Measurement ID (G-XXXXXXX)']],
+  bn:['ভিজিটর, কোথা থেকে আসছে, কোন পেজ বেশি দেখছে আর বিক্রির পুরো রিপোর্ট।',['Google অ্যাকাউন্ট','GA4 Measurement ID (G-XXXXXXX)']]},
+ {g:'track',s:'add',m:'TT',n:'TikTok Pixel + Events API',
+  en:['Tracks sales from TikTok ads so TikTok can find more buyers like yours.',['TikTok Ads Manager account','Pixel ID','Events API access token']],
+  bn:['TikTok বিজ্ঞাপন থেকে বিক্রি ট্র্যাক করে, যাতে TikTok আপনার মতো আরও ক্রেতা খুঁজে দেয়।',['TikTok Ads Manager অ্যাকাউন্ট','Pixel ID','Events API Access Token']]},
+ {g:'track',s:'add',m:'CL',n:'Microsoft Clarity',
+  en:['Free heatmaps and screen recordings: see exactly where buyers click, scroll and leave.',['Microsoft account (free)','Clarity project ID']],
+  bn:['ফ্রি হিটম্যাপ ও স্ক্রিন রেকর্ডিং: ক্রেতা কোথায় ক্লিক করে, কোথায় গিয়ে চলে যায় দেখতে পাবেন।',['Microsoft অ্যাকাউন্ট (ফ্রি)','Clarity Project ID']]},
+ {g:'track',s:'add',m:'GA',n:'Google Ads Conversion',
+  en:['Counts real orders from Google search and YouTube ads, so you can see which ad sells.',['Google Ads account','Conversion ID + Conversion label']],
+  bn:['Google সার্চ ও YouTube বিজ্ঞাপন থেকে আসল অর্ডার গোনে, কোন বিজ্ঞাপনে বিক্রি হচ্ছে বোঝা যায়।',['Google Ads অ্যাকাউন্ট','Conversion ID + Conversion Label']]},
+ {g:'track',s:'add',m:'GMC',n:'Google Merchant Center',
+  en:['Shows your products with photo and price in Google Shopping. We generate the product feed automatically.',['Merchant Center account','Verified website','Return, shipping and contact pages on the site']],
+  bn:['Google Shopping এ আপনার প্রোডাক্ট ছবি ও দামসহ দেখায়। প্রোডাক্ট ফিড আমরা অটো বানিয়ে দিই।',['Merchant Center অ্যাকাউন্ট','ওয়েবসাইট ভেরিফাই','সাইটে রিটার্ন, শিপিং ও কন্টাক্ট পেজ']]},
+
+ {g:'ship',s:'live',m:'SF',n:'Steadfast Courier',
+  en:['Create the parcel from the admin panel, get the tracking code and live status back automatically.',['Steadfast merchant account','API key + Secret key']],
+  bn:['অ্যাডমিন প্যানেল থেকেই পার্সেল তৈরি, ট্র্যাকিং কোড আর স্ট্যাটাস অটো চলে আসে।',['Steadfast মার্চেন্ট অ্যাকাউন্ট','API Key + Secret Key']]},
+ {g:'ship',s:'live',m:'PT',n:'Pathao Courier',
+  en:['Book Pathao delivery straight from each order, with city, zone and area picked for you.',['Pathao merchant account','Client ID + Client secret','Merchant login (email + password)','Store ID']],
+  bn:['প্রতিটা অর্ডার থেকে সরাসরি Pathao ডেলিভারি বুক, সিটি-জোন-এরিয়া নিজে থেকেই বসে যায়।',['Pathao মার্চেন্ট অ্যাকাউন্ট','Client ID + Client Secret','মার্চেন্ট লগইন (ইমেইল + পাসওয়ার্ড)','Store ID']]},
+ {g:'ship',s:'live',m:'RX',n:'RedX Courier',
+  en:['Send orders to RedX and follow delivery status without leaving the admin.',['RedX merchant account','API access token']],
+  bn:['অর্ডার RedX এ পাঠানো আর ডেলিভারি স্ট্যাটাস দেখা, অ্যাডমিন থেকে বের না হয়েই।',['RedX মার্চেন্ট অ্যাকাউন্ট','API Access Token']]},
+ {g:'ship',s:'add',m:'PF',n:'Paperfly',
+  en:['Another courier option, strong for nationwide and district-level delivery.',['Paperfly merchant account','API credentials from Paperfly']],
+  bn:['আরেকটা কুরিয়ার অপশন, সারা দেশে জেলা পর্যায়ে ডেলিভারিতে ভালো।',['Paperfly মার্চেন্ট অ্যাকাউন্ট','Paperfly থেকে API Credentials']]},
+
+ {g:'pay',s:'live',m:'SSL',n:'SSLCommerz',
+  en:['One gateway for Visa, Mastercard, Amex, bKash, Nagad, Rocket and internet banking.',['SSLCommerz merchant account','Trade licence + NID (for approval)','Store ID + Store password']],
+  bn:['এক গেটওয়েতে Visa, Mastercard, Amex, bKash, Nagad, Rocket আর ইন্টারনেট ব্যাংকিং।',['SSLCommerz মার্চেন্ট অ্যাকাউন্ট','ট্রেড লাইসেন্স + NID (অনুমোদনের জন্য)','Store ID + Store Password']]},
+ {g:'pay',s:'add',m:'bK',n:'bKash Payment Gateway',
+  en:['Buyer pays with bKash on the site and the order is marked paid automatically. No more screenshot checking.',['bKash merchant (PGW) account','App key + App secret','PGW username + password']],
+  bn:['ক্রেতা সাইটেই bKash দিয়ে পেমেন্ট করে, অর্ডার নিজে থেকে "Paid" হয়ে যায়। স্ক্রিনশট মেলানোর ঝামেলা নেই।',['bKash মার্চেন্ট (PGW) অ্যাকাউন্ট','App Key + App Secret','PGW Username + Password']]},
+ {g:'pay',s:'add',m:'NG',n:'Nagad Payment Gateway',
+  en:['Direct Nagad checkout on the site with automatic payment confirmation.',['Nagad merchant account','Merchant ID','Merchant private key + Nagad public key']],
+  bn:['সাইটেই সরাসরি Nagad পেমেন্ট, পেমেন্ট কনফার্মেশন অটো।',['Nagad মার্চেন্ট অ্যাকাউন্ট','Merchant ID','Merchant Private Key + Nagad Public Key']]},
+
+ {g:'chat',s:'live',m:'SMS',n:'SMS Notifications',
+  en:['Order confirmation, delivery update and OTP by SMS to the buyer\'s phone.',['Account with a Bangladeshi SMS provider','API key','Sender ID / masking (approved)']],
+  bn:['ক্রেতার ফোনে SMS এ অর্ডার কনফার্মেশন, ডেলিভারি আপডেট আর OTP।',['বাংলাদেশি SMS প্রোভাইডারে অ্যাকাউন্ট','API Key','Sender ID / Masking (অনুমোদিত)']]},
+ {g:'chat',s:'live',m:'AI',n:'AI Chatbot (Messenger + WhatsApp)',
+  en:['Replies to customers 24/7 in Bangla or English, answers price and size questions and takes orders.',['Facebook Page admin access','Meta app + Page access token','AI API key (free tier works)']],
+  bn:['বাংলা বা ইংরেজিতে ২৪/৭ উত্তর দেয়, দাম-সাইজের প্রশ্নের জবাব দেয়, অর্ডার নেয়।',['Facebook Page এর অ্যাডমিন অ্যাক্সেস','Meta App + Page Access Token','AI API Key (ফ্রি টিয়ারেও চলে)']]},
+ {g:'chat',s:'live',m:'VA',n:'Visitor Analytics + Excel Export',
+  en:['Admin page with every visitor\'s device, browser, IP, area and source. Download all of it as Excel.',['Nothing extra: built into the admin panel']],
+  bn:['অ্যাডমিনে প্রতিটা ভিজিটরের ডিভাইস, ব্রাউজার, IP, এলাকা আর সোর্স। সব Excel এ ডাউনলোড করা যায়।',['আলাদা কিছু লাগে না: অ্যাডমিন প্যানেলেই আছে']]},
+ {g:'chat',s:'add',m:'WA',n:'WhatsApp Business API',
+  en:['Official WhatsApp messages for order confirmation and delivery updates, sent automatically.',['Verified Meta Business account','A phone number not used in the WhatsApp app','WhatsApp Cloud API token','Approved message templates']],
+  bn:['অফিসিয়াল WhatsApp মেসেজে অর্ডার কনফার্মেশন আর ডেলিভারি আপডেট, অটোমেটিক।',['ভেরিফাইড Meta Business অ্যাকাউন্ট','এমন নম্বর যেটা WhatsApp অ্যাপে চালু নেই','WhatsApp Cloud API Token','অনুমোদিত মেসেজ টেমপ্লেট']]},
+ {g:'chat',s:'add',m:'OS',n:'OneSignal Push Notifications',
+  en:['Send offer and new-arrival alerts straight to visitors\' phone and browser, free.',['OneSignal account (free)','App ID + REST API key','Site on HTTPS']],
+  bn:['অফার আর নতুন প্রোডাক্টের নোটিফিকেশন সরাসরি ভিজিটরের ফোন ও ব্রাউজারে, ফ্রি।',['OneSignal অ্যাকাউন্ট (ফ্রি)','App ID + REST API Key','সাইটে HTTPS']]},
+
+ {g:'shield',s:'add',m:'FO',n:'Fake Order Check',
+  en:['Before you confirm, see the buyer\'s courier history: how many parcels delivered and how many returned.',['Courier API access (Steadfast / Pathao / RedX)','Or a fraud-check service API key']],
+  bn:['কনফার্ম করার আগেই ক্রেতার কুরিয়ার হিস্টরি দেখুন: কতগুলো ডেলিভারি হয়েছে, কতগুলো রিটার্ন।',['কুরিয়ার API অ্যাক্সেস (Steadfast / Pathao / RedX)','অথবা ফ্রড-চেক সার্ভিসের API Key']]},
+ {g:'shield',s:'add',m:'IP',n:'IP & Phone Block',
+  en:['Block a fake buyer\'s IP address or phone number from the admin, so they can\'t order again.',['Nothing extra: admin panel feature']],
+  bn:['ফেক ক্রেতার IP বা ফোন নম্বর অ্যাডমিন থেকে ব্লক, আর অর্ডার করতে পারবে না।',['আলাদা কিছু লাগে না: অ্যাডমিন প্যানেলের ফিচার']]},
+ {g:'shield',s:'add',m:'rC',n:'Google reCAPTCHA',
+  en:['Invisible check that stops bots from spamming the order and contact forms.',['Google account','reCAPTCHA v3 site key + secret key']],
+  bn:['চোখে না পড়া একটা চেক, যা বটকে অর্ডার আর কন্টাক্ট ফর্মে স্প্যাম করতে দেয় না।',['Google অ্যাকাউন্ট','reCAPTCHA v3 Site Key + Secret Key']]},
+ {g:'shield',s:'add',m:'CF',n:'Cloudflare',
+  en:['Free SSL, faster loading worldwide and protection from DDoS attacks.',['Cloudflare account (free)','Access to change the domain\'s nameservers']],
+  bn:['ফ্রি SSL, সব জায়গায় দ্রুত লোড, আর DDoS হামলা থেকে সুরক্ষা।',['Cloudflare অ্যাকাউন্ট (ফ্রি)','ডোমেইনের Nameserver বদলানোর অ্যাক্সেস']]}
+];
+const T={
+ en:{eyebrow:'For online shops in Bangladesh',title:'Everything an online shop needs, <em>connected.</em>',lead:'Tracking, courier, payment, customer chat and security: the integrations that turn a website into a real business. What each one does, and exactly what you need to set it up.',
+  sTotal:'integrations',sLive:'live on our sites',sAdd:'ready to add',sGroups:'categories',search:'Search, e.g. bKash, Pixel, courier',all:'All',stAll:'Any status',stLive:'Live',stAdd:'Can be added',
+  legLive:'Already set up on shops we built',legAdd:'Available, set up on request',live:'Live on our sites',add:'Can be added',needs:'What you need',items:'items',
+  empty:'Nothing matches. Try another word.',prepTitle:'Before we set it up',prepText:'Most integrations take minutes once the accounts are ready. This is what to prepare.',cta:'Ask about your shop',
+  steps:['Own domain with hosting and HTTPS (SSL)','Business Facebook Page + Meta Business account','Merchant account with your courier (Steadfast, Pathao, RedX or Paperfly)','Trade licence and NID for payment gateways (bKash, Nagad, SSLCommerz)','A Google account for GTM, GA4, Ads and Merchant Center','Share keys privately. Never post them in public or in group chats'],
+  note:'Brand names belong to their owners and are used here only to name the services.',foot:'E-commerce Integrations'},
+ bn:{eyebrow:'বাংলাদেশের অনলাইন শপের জন্য',title:'একটা অনলাইন শপে যা যা লাগে, <em>সব একসাথে।</em>',lead:'ট্র্যাকিং, কুরিয়ার, পেমেন্ট, কাস্টমার চ্যাট আর সিকিউরিটি: যে ইন্টিগ্রেশনগুলো একটা ওয়েবসাইটকে আসল ব্যবসা বানায়। প্রতিটা কী কাজ করে, আর সেটআপ করতে ঠিক কী কী লাগে।',
+  sTotal:'টি ইন্টিগ্রেশন',sLive:'আমাদের সাইটে চালু',sAdd:'যোগ করা যাবে',sGroups:'ক্যাটাগরি',search:'খুঁজুন, যেমন bKash, Pixel, কুরিয়ার',all:'সব',stAll:'সব স্ট্যাটাস',stLive:'চালু',stAdd:'যোগ করা যাবে',
+  legLive:'আমাদের বানানো শপে চালু আছে',legAdd:'চাইলে সেটআপ করে দেওয়া যাবে',live:'আমাদের সাইটে চালু',add:'যোগ করা যাবে',needs:'যা যা লাগবে',items:'টি',
+  empty:'কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।',prepTitle:'সেটআপের আগে যা রেডি রাখবেন',prepText:'অ্যাকাউন্টগুলো রেডি থাকলে বেশিরভাগ ইন্টিগ্রেশন কয়েক মিনিটেই হয়ে যায়।',cta:'আপনার শপের জন্য জানতে চান',
+  steps:['নিজের ডোমেইন, হোস্টিং আর HTTPS (SSL)','বিজনেস Facebook Page + Meta Business অ্যাকাউন্ট','কুরিয়ারে মার্চেন্ট অ্যাকাউন্ট (Steadfast, Pathao, RedX বা Paperfly)','পেমেন্ট গেটওয়ের জন্য ট্রেড লাইসেন্স ও NID (bKash, Nagad, SSLCommerz)','GTM, GA4, Ads আর Merchant Center এর জন্য একটা Google অ্যাকাউন্ট','Key গুলো গোপনে দিন। পাবলিক বা গ্রুপ চ্যাটে কখনো দেবেন না'],
+  note:'ব্র্যান্ডের নাম তাদের মালিকদের। এখানে শুধু সার্ভিসের নাম বোঝাতে ব্যবহার করা হয়েছে।',foot:'E-commerce Integrations'}
+};
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('ei-lang')||'en'; let cat='all', st='all', q=''; if(!T[lang])lang='en';
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+
+function chips(){
+  const L=T[lang];
+  $('#catChips').innerHTML=[`<button class="chip${cat==='all'?' on':''}" data-c="all">${L.all}</button>`]
+    .concat(GROUPS.map(g=>`<button class="chip${cat===g.id?' on':''}" data-c="${g.id}">${g[lang][0]}</button>`)).join('');
+  $('#stChips').innerHTML=[['all',L.stAll],['live',L.stLive],['add',L.stAdd]]
+    .map(([k,v])=>`<button class="chip${st===k?' on':''}" data-s="${k}">${v}</button>`).join('');
+}
+function render(){
+  const L=T[lang]; const ql=q.trim().toLowerCase(); let shown=0;
+  $('#groups').innerHTML=GROUPS.filter(g=>cat==='all'||cat===g.id).map(g=>{
+    const list=ITEMS.filter(i=>i.g===g.id&&(st==='all'||i.s===st)&&(!ql||(i.n+' '+i[lang][0]+' '+i[lang][1].join(' ')+' '+i.en[0]).toLowerCase().includes(ql)));
+    if(!list.length) return '';
+    shown+=list.length;
+    return `<section class="group" id="${g.id}">
+      <div class="ghead"><div class="gi"><div class="gicon">${svg(g.icon)}</div><div><h2>${g[lang][0]}</h2><div class="gsub">${g[lang][1]}</div></div></div>
+      <div class="gcount">${list.length} ${L.items}</div></div>
+      <div class="grid">${list.map(i=>`<article class="card ${i.s}">
+        <div class="ctop"><div class="mono">${esc(i.m)}</div><div class="ctitle"><h3>${esc(i.n)}</h3><span class="badge"><i class="dot ${i.s}"></i>${i.s==='live'?L.live:L.add}</span></div></div>
+        <p class="does">${esc(i[lang][0])}</p>
+        <div class="needs"><b>${L.needs}</b><ul>${i[lang][1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      </article>`).join('')}</div></section>`;
+  }).join('');
+  $('#empty').style.display=shown?'none':'block';
+}
+function applyLang(){
+  const L=T[lang];
+  document.documentElement.lang=lang; document.body.classList.toggle('bn',lang==='bn');
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=L[el.dataset.t]; if(v==null)return; el.hasAttribute('data-html')?el.innerHTML=v:el.textContent=v;});
+  $('#q').placeholder=L.search;
+  $('#steps').innerHTML=L.steps.map((s,i)=>`<li><i>${i+1}</i><span>${esc(s)}</span></li>`).join('');
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  chips(); render();
+}
+function count(el,n){let c=0;const t=setInterval(()=>{c++;el.textContent=c;if(c>=n)clearInterval(t)},40)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.lang){lang=b.dataset.lang;localStorage.setItem('ei-lang',lang);applyLang();}
+  else if(b.dataset.c){cat=b.dataset.c;chips();render();}
+  else if(b.dataset.s){st=b.dataset.s;chips();render();}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;render();});
+$('#yr').textContent=new Date().getFullYear();
+applyLang();
+count($('#sTotal'),ITEMS.length);count($('#sLive'),ITEMS.filter(i=>i.s==='live').length);count($('#sAdd'),ITEMS.filter(i=>i.s==='add').length);
+</script>
+</body>
+</html>
