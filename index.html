@@ -4,196 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E-commerce Integrations — what every online shop needs</title>
-<meta name="description" content="A complete list of the tracking, delivery, payment, customer and security integrations an online shop in Bangladesh needs: what each one does and what you need to set it up.">
+<meta name="description" content="One-page sheet of the tracking, courier, payment, customer and security integrations an online shop in Bangladesh needs, and what you need to set each one up.">
 <meta property="og:title" content="E-commerce Integrations — what every online shop needs">
-<meta property="og:description" content="Tracking, courier, payment, customer and security integrations for online shops. What each does and what you need.">
+<meta property="og:description" content="24 integrations for online shops on one page: what each needs to set up.">
 <meta name="theme-color" content="#0d1321">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0d1321; --ink2:#1d2638; --paper:#f6f4ef; --card:#ffffff; --line:#e4e0d6;
-  --muted:#5f6675; --accent:#0f766e; --accent-soft:#e3f2ef; --gold:#b7791f; --gold-soft:#fbf1df;
-  --r:18px; --shadow:0 1px 2px rgba(13,19,33,.04),0 8px 24px -12px rgba(13,19,33,.12);
-}
+:root{--ink:#0d1321;--ink2:#1d2638;--paper:#f6f4ef;--line:#e4e0d6;--muted:#636a79;--accent:#0f766e;--accent-soft:#e3f2ef;--gold:#b7791f;--gold-soft:#fbf1df;--mint:#5eead4}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
 body.bn{font-family:"Hind Siliguri",Inter,system-ui,sans-serif}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sheet{max-width:1440px;margin:0 auto;padding:18px 24px 14px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(13,19,33,.92);backdrop-filter:blur(10px);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px;text-decoration:none;white-space:nowrap}
-.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center}
-.brand i svg{width:17px;height:17px;stroke:#fff}
-.lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;color:#cfd6e4;font:600 13px Inter,"Hind Siliguri",sans-serif;padding:6px 13px;border-radius:999px;cursor:pointer}
+/* header band */
+.head{background:var(--ink);color:#fff;border-radius:20px;padding:18px 24px;display:flex;align-items:center;gap:24px;position:relative;overflow:hidden}
+.head:before{content:"";position:absolute;right:-120px;top:-200px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(20,184,166,.3),transparent);pointer-events:none}
+.title{flex:1;min-width:0;position:relative}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:#7dd3c8}
+body.bn .eyebrow{letter-spacing:.2px;font-size:13px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.1;letter-spacing:-.4px;margin-top:4px}
+body.bn h1{font-family:"Hind Siliguri",sans-serif;font-weight:700;letter-spacing:0;line-height:1.25}
+h1 em{font-style:normal;color:var(--mint)}
+.stats{display:flex;gap:10px;position:relative}
+.stat{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:12px;padding:8px 14px;min-width:92px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;line-height:1.05}
+.stat span{font-size:12px;color:#aab3c4;white-space:nowrap}
+.stat.l b{color:var(--mint)}.stat.a b{color:#f6c77a}
+.lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;position:relative;align-self:flex-start}
+.lang button{border:0;background:none;color:#cfd6e4;font:600 12.5px Inter,"Hind Siliguri",sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
 .lang button.on{background:#fff;color:var(--ink)}
 
-/* hero */
-.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:72px 0 120px}
-.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(20,184,166,.28),transparent);pointer-events:none}
-.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#7dd3c8;border:1px solid rgba(125,211,200,.35);padding:6px 12px;border-radius:999px}
-body.bn .eyebrow{letter-spacing:.3px;font-size:14px}
-h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(36px,6vw,66px);line-height:1.04;letter-spacing:-1px;margin:22px 0 18px;max-width:900px}
-body.bn h1{font-family:"Hind Siliguri",sans-serif;font-weight:700;letter-spacing:0;line-height:1.2}
-h1 em{font-style:normal;color:#5eead4}
-.lead{font-size:clamp(16px,2vw,19px);color:#c4cbd8;max-width:680px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;max-width:820px}
-.stat{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:14px;padding:16px 18px}
-.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:600;line-height:1}
-.stat span{font-size:13.5px;color:#aab3c4}
-
-/* toolbar */
-.tools{margin-top:-64px;position:relative;z-index:2}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:46px;background:#fbfaf7}
-.search svg{width:18px;height:18px;stroke:var(--muted);flex:none}
-.search input{border:0;outline:0;background:none;font:inherit;font-size:15px;width:100%;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:500 14px Inter,"Hind Siliguri",sans-serif;cursor:pointer;color:var(--ink2);transition:.15s}
-.chip:hover{border-color:#bdb6a6}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips.status .chip.on[data-s="live"]{background:var(--accent);border-color:var(--accent)}
-.chips.status .chip.on[data-s="add"]{background:var(--gold);border-color:var(--gold)}
-.legend{width:100%;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding:2px 4px 0}
+/* legend */
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:0 4px}
 .legend span{display:inline-flex;align-items:center;gap:7px}
-.dot{width:9px;height:9px;border-radius:50%}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
 .dot.live{background:var(--accent)}.dot.add{background:var(--gold)}
+.legend .tip{margin-left:auto}
 
-/* groups */
-main{padding:28px 0 40px}
-.group{padding-top:34px;scroll-margin-top:70px}
-.ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.ghead .gi{display:flex;align-items:center;gap:14px}
-.gicon{width:46px;height:46px;border-radius:13px;background:var(--ink);display:grid;place-items:center;flex:none}
-.gicon svg{width:23px;height:23px;stroke:#5eead4}
-h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(23px,3vw,30px);line-height:1.15;letter-spacing:-.3px}
-body.bn h2{font-family:"Hind Siliguri",sans-serif;font-weight:700;letter-spacing:0}
-.gsub{color:var(--muted);font-size:14.5px}
-.gcount{font-size:13px;color:var(--muted);white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(13,19,33,.05),0 18px 36px -18px rgba(13,19,33,.25)}
-.ctop{display:flex;align-items:flex-start;gap:13px}
-.mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 15px Inter,sans-serif;flex:none;letter-spacing:.3px}
+/* board */
+.board{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;flex:1}
+.col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(13,19,33,.04),0 10px 24px -16px rgba(13,19,33,.18)}
+.chead{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.gicon{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.gicon svg{width:18px;height:18px;stroke:var(--mint)}
+h2{font-size:14.5px;font-weight:700;line-height:1.2}
+.chead small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.tiles{display:grid;gap:8px}
+.col.wide .tiles{grid-template-columns:1fr 1fr}
+.tile{border:1px solid var(--line);border-radius:12px;padding:9px 10px 9px;background:#fcfbf8;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.tile:hover,.tile.open{border-color:#c9c1ae;background:#fff}
+.tile.live{border-left:3px solid var(--accent)}
+.tile.add{border-left:3px solid var(--gold)}
+.trow{display:flex;align-items:center;gap:8px}
+.mono{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 10.5px Inter,sans-serif;flex:none}
 .live .mono{background:var(--accent-soft);color:var(--accent)}
 .add .mono{background:var(--gold-soft);color:var(--gold)}
-.ctitle{flex:1;min-width:0}
-h3{font-size:16.5px;font-weight:650;line-height:1.3}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:5px;padding:3px 9px;border-radius:999px}
-.live .badge{background:var(--accent-soft);color:var(--accent)}
-.add .badge{background:var(--gold-soft);color:#975a16}
-.does{font-size:14.5px;color:#323a4a}
-.needs{background:#faf8f3;border:1px dashed #d9d3c5;border-radius:12px;padding:11px 13px}
-.needs b{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-body.bn .needs b{letter-spacing:0;font-size:13px}
-.needs ul{list-style:none;display:flex;flex-direction:column;gap:5px}
-.needs li{font-size:13.8px;display:flex;gap:8px;align-items:flex-start}
-.needs li:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--ink2);margin-top:8px;flex:none;opacity:.55}
-.empty{display:none;text-align:center;color:var(--muted);padding:50px 0}
+h3{font-size:13.2px;font-weight:650;line-height:1.2;flex:1;min-width:0}
+.needs{margin-top:5px;font-size:11.8px;color:#3d4556;line-height:1.4}
+.needs b{color:var(--muted);font-weight:600}
+.does{display:none;margin-top:6px;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.tile.open .does{display:block}
+.does ul{margin:5px 0 0 15px;color:#3d4556}
+.does li{margin-top:2px}
 
-/* checklist */
-.prep{margin-top:56px;background:var(--ink);color:#fff;border-radius:24px;padding:38px;display:grid;grid-template-columns:1fr 1.3fr;gap:34px;position:relative;overflow:hidden}
-.prep:before{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;background:radial-gradient(closest-side,rgba(20,184,166,.25),transparent)}
-.prep h2{color:#fff}
-.prep p{color:#b9c1d0;margin-top:10px;font-size:15px}
-.steps{list-style:none;display:flex;flex-direction:column;gap:12px;position:relative}
-.steps li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px 15px;font-size:14.5px;color:#dde3ee}
-.steps li i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#5eead4;color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#5eead4;color:var(--ink);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:12px;position:relative}
-.cta svg{width:18px;height:18px;stroke:var(--ink)}
-.note{font-size:13px;color:var(--muted);margin-top:22px;text-align:center}
+/* footer strip */
+.foot{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--ink);color:#dde3ee;border-radius:16px;padding:12px 18px}
+.prep{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;align-items:center}
+.prep strong{color:var(--mint);font-weight:700;margin-right:4px}
+.prep span{display:inline-flex;gap:6px;align-items:center}
+.prep span i{font-style:normal;width:17px;height:17px;border-radius:5px;background:rgba(94,234,212,.15);color:var(--mint);display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.cta{background:var(--mint);color:var(--ink);font-weight:700;text-decoration:none;padding:9px 16px;border-radius:10px;font-size:13.5px;white-space:nowrap}
+.credit{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:12px;color:var(--muted);padding:0 4px}
+.credit .c{text-align:center;line-height:1.5;margin:0 auto}
+.credit .names{font-size:14px;color:var(--ink);font-weight:600}
+.credit .names a{text-decoration:none}
+.credit .side{flex:1}
+.credit .side.r{text-align:right}
 
-/* footer */
-footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 40px;text-align:center;font-size:14px;color:var(--muted)}
-.credit{margin-top:10px;line-height:1.7}
-.credit .by{font-size:13px;letter-spacing:.3px}
-.credit .names{font-size:15px;color:var(--ink);font-weight:600}
-.credit .names a{text-decoration:none;border-bottom:1px solid var(--line)}
-.credit .names a:hover{border-color:var(--ink)}
-
-@media (max-width:820px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .prep{grid-template-columns:1fr;padding:26px}
+@media (min-width:1181px) and (max-height:820px){
+  .sheet{padding-top:12px;gap:10px}
+  .head{padding:12px 20px}
+  h1{font-size:27px}
+  .stat{padding:5px 12px}.stat b{font-size:20px}
+  .col{padding:11px;gap:8px}.chead{padding-bottom:8px}
+  .tiles{gap:6px}.tile{padding:7px 9px}
+  .needs{margin-top:3px;font-size:11.4px}
+  h3{font-size:12.8px}.mono{width:24px;height:24px;font-size:9.5px}
+  .foot{padding:9px 16px}.cta{padding:7px 14px}
 }
-@media (max-width:560px){
-  .hero{padding:48px 0 104px}
-  .wrap{padding:0 16px}
-  .grid{grid-template-columns:1fr}
-  .ghead{flex-direction:column;align-items:flex-start;gap:6px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{white-space:nowrap}
-  .brand span{font-size:14px}
+@media (max-width:1180px){
+  .board{grid-template-columns:1fr 1fr}
+  .col.wide{grid-column:1/-1}
+  .col.wide .tiles{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .head{flex-wrap:wrap}
 }
+@media (max-width:640px){
+  .sheet{padding:10px 10px 12px;gap:10px}
+  .head{padding:16px;gap:14px}
+  .title{flex-basis:100%;order:2}
+  .lang{order:1;margin-left:auto}
+  .stats{order:3;width:100%}
+  .stat{flex:1;min-width:0;padding:7px 10px}
+  .board{grid-template-columns:1fr}
+  .sheet{min-height:0}
+  .tiles,.col.wide .tiles{grid-template-columns:1fr 1fr;gap:6px}
+  .tile{padding:8px}
+  .mono{display:none}
+  h3{font-size:12.8px}
+  .needs{font-size:11.4px}
+  .tile.open{grid-column:1/-1}
+  .legend .tip{margin-left:0;width:100%}
+  .foot{grid-template-columns:1fr}
+  .cta{text-align:center}
+  .credit{flex-direction:column;align-items:center;text-align:center}
+  .credit .side.r{text-align:center}
+}
+
+@media print{body{background:#fff}.lang,.legend .tip{display:none}.sheet{min-height:0}.col,.tile{break-inside:avoid}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></i><span>E-commerce Integrations</span></a>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-lang="en" class="on">EN</button>
-      <button data-lang="bn">বাংলা</button>
+<div class="sheet">
+  <header class="head">
+    <div class="title">
+      <div class="eyebrow" data-t="eyebrow"></div>
+      <h1 data-t="title" data-html></h1>
     </div>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow" data-t="eyebrow"></span>
-    <h1 data-t="title" data-html></h1>
-    <p class="lead" data-t="lead"></p>
     <div class="stats">
-      <div class="stat"><b id="sTotal">0</b><span data-t="sTotal"></span></div>
-      <div class="stat"><b id="sLive">0</b><span data-t="sLive"></span></div>
-      <div class="stat"><b id="sAdd">0</b><span data-t="sAdd"></span></div>
-      <div class="stat"><b>5</b><span data-t="sGroups"></span></div>
+      <div class="stat"><b id="sTotal">24</b><span data-t="sTotal"></span></div>
+      <div class="stat l"><b id="sLive">11</b><span data-t="sLive"></span></div>
+      <div class="stat a"><b id="sAdd">13</b><span data-t="sAdd"></span></div>
     </div>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="bn">বাংলা</button></div>
+  </header>
+
+  <div class="legend">
+    <span><i class="dot live"></i><em data-t="legLive" style="font-style:normal"></em></span>
+    <span><i class="dot add"></i><em data-t="legAdd" style="font-style:normal"></em></span>
+    <span class="tip" data-t="tip"></span>
   </div>
-</section>
 
-<div class="wrap tools">
-  <div class="panel">
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off"></label>
-    <div class="chips" id="catChips"></div>
-    <div class="chips status" id="stChips"></div>
-    <div class="legend"><span><i class="dot live"></i><em data-t="legLive" style="font-style:normal"></em></span><span><i class="dot add"></i><em data-t="legAdd" style="font-style:normal"></em></span></div>
-  </div>
-</div>
+  <main class="board" id="board"></main>
 
-<main class="wrap">
-  <div id="groups"></div>
-  <p class="empty" id="empty" data-t="empty"></p>
-
-  <section class="prep" id="prep">
-    <div>
-      <h2 data-t="prepTitle"></h2>
-      <p data-t="prepText"></p>
-      <a class="cta" href="https://wa.me/8801775776473" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><span data-t="cta"></span></a>
-    </div>
-    <ol class="steps" id="steps"></ol>
+  <section class="foot">
+    <div class="prep" id="prep"></div>
+    <a class="cta" href="https://wa.me/8801775776473" target="_blank" rel="noopener" data-t="cta"></a>
   </section>
-  <p class="note" data-t="note"></p>
-</main>
 
-<footer>
-  <div class="wrap">
-    <div>© <span id="yr">2026</span> · <span data-t="foot"></span></div>
-    <div class="credit">
-      <div class="by">Designed &amp; developed by</div>
-      <div class="names"><a href="https://github.com/abid2929" target="_blank" rel="noopener">Abid Islam</a> · <a href="https://boostnixmedia.com" target="_blank" rel="noopener">Boostnix Media</a></div>
-    </div>
-  </div>
-</footer>
+  <footer class="credit">
+    <div class="side">© <span id="yr">2026</span> E-commerce Integrations</div>
+    <div class="c"><div>Designed &amp; developed by</div><div class="names"><a href="https://github.com/abid2929" target="_blank" rel="noopener">Abid Islam</a> · <a href="https://boostnixmedia.com" target="_blank" rel="noopener">Boostnix Media</a></div></div>
+    <div class="side r" data-t="note"></div>
+  </footer>
+</div>
 
 <script>
 const ICONS={
@@ -266,7 +232,7 @@ const ITEMS=[
  {g:'chat',s:'live',m:'AI',n:'AI Chatbot (Messenger + WhatsApp)',
   en:['Replies to customers 24/7 in Bangla or English, answers price and size questions and takes orders.',['Facebook Page admin access','Meta app + Page access token','AI API key (free tier works)']],
   bn:['বাংলা বা ইংরেজিতে ২৪/৭ উত্তর দেয়, দাম-সাইজের প্রশ্নের জবাব দেয়, অর্ডার নেয়।',['Facebook Page এর অ্যাডমিন অ্যাক্সেস','Meta App + Page Access Token','AI API Key (ফ্রি টিয়ারেও চলে)']]},
- {g:'chat',s:'live',m:'VA',n:'Visitor Analytics + Excel Export',
+ {g:'track',s:'live',m:'VA',n:'Visitor Analytics + Excel Export',
   en:['Admin page with every visitor\'s device, browser, IP, area and source. Download all of it as Excel.',['Nothing extra: built into the admin panel']],
   bn:['অ্যাডমিনে প্রতিটা ভিজিটরের ডিভাইস, ব্রাউজার, IP, এলাকা আর সোর্স। সব Excel এ ডাউনলোড করা যায়।',['আলাদা কিছু লাগে না: অ্যাডমিন প্যানেলেই আছে']]},
  {g:'chat',s:'add',m:'WA',n:'WhatsApp Business API',
@@ -289,69 +255,70 @@ const ITEMS=[
   en:['Free SSL, faster loading worldwide and protection from DDoS attacks.',['Cloudflare account (free)','Access to change the domain\'s nameservers']],
   bn:['ফ্রি SSL, সব জায়গায় দ্রুত লোড, আর DDoS হামলা থেকে সুরক্ষা।',['Cloudflare অ্যাকাউন্ট (ফ্রি)','ডোমেইনের Nameserver বদলানোর অ্যাক্সেস']]}
 ];
-const T={
- en:{eyebrow:'For online shops in Bangladesh',title:'Everything an online shop needs, <em>connected.</em>',lead:'Tracking, courier, payment, customer chat and security: the integrations that turn a website into a real business. What each one does, and exactly what you need to set it up.',
-  sTotal:'integrations',sLive:'live on our sites',sAdd:'ready to add',sGroups:'categories',search:'Search, e.g. bKash, Pixel, courier',all:'All',stAll:'Any status',stLive:'Live',stAdd:'Can be added',
-  legLive:'Already set up on shops we built',legAdd:'Available, set up on request',live:'Live on our sites',add:'Can be added',needs:'What you need',items:'items',
-  empty:'Nothing matches. Try another word.',prepTitle:'Before we set it up',prepText:'Most integrations take minutes once the accounts are ready. This is what to prepare.',cta:'Ask about your shop',
-  steps:['Own domain with hosting and HTTPS (SSL)','Business Facebook Page + Meta Business account','Merchant account with your courier (Steadfast, Pathao, RedX or Paperfly)','Trade licence and NID for payment gateways (bKash, Nagad, SSLCommerz)','A Google account for GTM, GA4, Ads and Merchant Center','Share keys privately. Never post them in public or in group chats'],
-  note:'Brand names belong to their owners and are used here only to name the services.',foot:'E-commerce Integrations'},
- bn:{eyebrow:'বাংলাদেশের অনলাইন শপের জন্য',title:'একটা অনলাইন শপে যা যা লাগে, <em>সব একসাথে।</em>',lead:'ট্র্যাকিং, কুরিয়ার, পেমেন্ট, কাস্টমার চ্যাট আর সিকিউরিটি: যে ইন্টিগ্রেশনগুলো একটা ওয়েবসাইটকে আসল ব্যবসা বানায়। প্রতিটা কী কাজ করে, আর সেটআপ করতে ঠিক কী কী লাগে।',
-  sTotal:'টি ইন্টিগ্রেশন',sLive:'আমাদের সাইটে চালু',sAdd:'যোগ করা যাবে',sGroups:'ক্যাটাগরি',search:'খুঁজুন, যেমন bKash, Pixel, কুরিয়ার',all:'সব',stAll:'সব স্ট্যাটাস',stLive:'চালু',stAdd:'যোগ করা যাবে',
-  legLive:'আমাদের বানানো শপে চালু আছে',legAdd:'চাইলে সেটআপ করে দেওয়া যাবে',live:'আমাদের সাইটে চালু',add:'যোগ করা যাবে',needs:'যা যা লাগবে',items:'টি',
-  empty:'কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।',prepTitle:'সেটআপের আগে যা রেডি রাখবেন',prepText:'অ্যাকাউন্টগুলো রেডি থাকলে বেশিরভাগ ইন্টিগ্রেশন কয়েক মিনিটেই হয়ে যায়।',cta:'আপনার শপের জন্য জানতে চান',
-  steps:['নিজের ডোমেইন, হোস্টিং আর HTTPS (SSL)','বিজনেস Facebook Page + Meta Business অ্যাকাউন্ট','কুরিয়ারে মার্চেন্ট অ্যাকাউন্ট (Steadfast, Pathao, RedX বা Paperfly)','পেমেন্ট গেটওয়ের জন্য ট্রেড লাইসেন্স ও NID (bKash, Nagad, SSLCommerz)','GTM, GA4, Ads আর Merchant Center এর জন্য একটা Google অ্যাকাউন্ট','Key গুলো গোপনে দিন। পাবলিক বা গ্রুপ চ্যাটে কখনো দেবেন না'],
-  note:'ব্র্যান্ডের নাম তাদের মালিকদের। এখানে শুধু সার্ভিসের নাম বোঝাতে ব্যবহার করা হয়েছে।',foot:'E-commerce Integrations'}
+const SHORT={
+ GTM:['GTM container ID','GTM Container ID'],
+ SST:['Sub-domain + server endpoint','সাব-ডোমেইন + সার্ভার endpoint'],
+ FB:['Pixel ID · CAPI token · verified domain','Pixel ID · CAPI Token · ডোমেইন ভেরিফাই'],
+ GA4:['GA4 Measurement ID','GA4 Measurement ID'],
+ TT:['TikTok Pixel ID · Events API token','TikTok Pixel ID · Events API Token'],
+ CL:['Clarity project ID (free)','Clarity Project ID (ফ্রি)'],
+ GA:['Conversion ID + label','Conversion ID + Label'],
+ GMC:['Merchant account · policy pages','Merchant অ্যাকাউন্ট · পলিসি পেজ'],
+ SF:['API key + Secret key','API Key + Secret Key'],
+ PT:['Client ID/secret · login · Store ID','Client ID/Secret · লগইন · Store ID'],
+ RX:['API access token','API Access Token'],
+ PF:['Merchant API credentials','মার্চেন্ট API Credentials'],
+ SSL:['Store ID + password · trade licence','Store ID + Password · ট্রেড লাইসেন্স'],
+ bK:['PGW app key/secret + user/pass','PGW App Key/Secret + User/Pass'],
+ NG:['Merchant ID + key pair','Merchant ID + Key জোড়া'],
+ SMS:['SMS API key + sender ID','SMS API Key + Sender ID'],
+ AI:['Page access token + AI key','Page Access Token + AI Key'],
+ VA:['Nothing extra, built in','আলাদা কিছু লাগে না'],
+ WA:['Verified Meta Business · new number','ভেরিফাইড Meta Business · নতুন নম্বর'],
+ OS:['OneSignal App ID (free)','OneSignal App ID (ফ্রি)'],
+ FO:['Courier API access','কুরিয়ার API অ্যাক্সেস'],
+ IP:['Nothing extra, admin feature','আলাদা কিছু লাগে না'],
+ rC:['reCAPTCHA site + secret key','reCAPTCHA Site + Secret Key'],
+ CF:['Free account · nameserver change','ফ্রি অ্যাকাউন্ট · Nameserver বদল']
 };
-let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('ei-lang')||'en'; let cat='all', st='all', q=''; if(!T[lang])lang='en';
+const T={
+ en:{eyebrow:'For online shops in Bangladesh',title:'Everything an online shop needs, <em>connected.</em>',sTotal:'integrations',sLive:'live on our sites',sAdd:'ready to add',
+  legLive:'Live: already set up on shops we built',legAdd:'Can be added on request',tip:'Tap any item for full details',needs:'Needs:',
+  prepT:'Prepare first:',prep:['Domain + hosting + SSL','Meta Business + FB Page','Courier merchant account','Trade licence + NID (payments)','Google account','Share keys privately'],
+  cta:'Ask about your shop',note:'Brand names belong to their owners.'},
+ bn:{eyebrow:'বাংলাদেশের অনলাইন শপের জন্য',title:'একটা অনলাইন শপে যা যা লাগে, <em>সব এক পেজে।</em>',sTotal:'টি ইন্টিগ্রেশন',sLive:'আমাদের সাইটে চালু',sAdd:'যোগ করা যাবে',
+  legLive:'চালু: আমাদের বানানো শপে আছে',legAdd:'চাইলে যোগ করে দেওয়া যাবে',tip:'যেকোনোটায় চাপ দিলে বিস্তারিত দেখাবে',needs:'লাগবে:',
+  prepT:'আগে রেডি রাখুন:',prep:['ডোমেইন + হোস্টিং + SSL','Meta Business + FB পেজ','কুরিয়ার মার্চেন্ট অ্যাকাউন্ট','ট্রেড লাইসেন্স + NID (পেমেন্ট)','Google অ্যাকাউন্ট','Key গোপনে দিন'],
+  cta:'আপনার শপের জন্য জানতে চান',note:'ব্র্যান্ডের নাম তাদের মালিকদের।'}
+};
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('ei-lang')||'en'; if(!T[lang])lang='en';
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
-
-function chips(){
-  const L=T[lang];
-  $('#catChips').innerHTML=[`<button class="chip${cat==='all'?' on':''}" data-c="all">${L.all}</button>`]
-    .concat(GROUPS.map(g=>`<button class="chip${cat===g.id?' on':''}" data-c="${g.id}">${g[lang][0]}</button>`)).join('');
-  $('#stChips').innerHTML=[['all',L.stAll],['live',L.stLive],['add',L.stAdd]]
-    .map(([k,v])=>`<button class="chip${st===k?' on':''}" data-s="${k}">${v}</button>`).join('');
-}
 function render(){
-  const L=T[lang]; const ql=q.trim().toLowerCase(); let shown=0;
-  $('#groups').innerHTML=GROUPS.filter(g=>cat==='all'||cat===g.id).map(g=>{
-    const list=ITEMS.filter(i=>i.g===g.id&&(st==='all'||i.s===st)&&(!ql||(i.n+' '+i[lang][0]+' '+i[lang][1].join(' ')+' '+i.en[0]).toLowerCase().includes(ql)));
-    if(!list.length) return '';
-    shown+=list.length;
-    return `<section class="group" id="${g.id}">
-      <div class="ghead"><div class="gi"><div class="gicon">${svg(g.icon)}</div><div><h2>${g[lang][0]}</h2><div class="gsub">${g[lang][1]}</div></div></div>
-      <div class="gcount">${list.length} ${L.items}</div></div>
-      <div class="grid">${list.map(i=>`<article class="card ${i.s}">
-        <div class="ctop"><div class="mono">${esc(i.m)}</div><div class="ctitle"><h3>${esc(i.n)}</h3><span class="badge"><i class="dot ${i.s}"></i>${i.s==='live'?L.live:L.add}</span></div></div>
-        <p class="does">${esc(i[lang][0])}</p>
-        <div class="needs"><b>${L.needs}</b><ul>${i[lang][1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-      </article>`).join('')}</div></section>`;
-  }).join('');
-  $('#empty').style.display=shown?'none':'block';
-}
-function applyLang(){
   const L=T[lang];
   document.documentElement.lang=lang; document.body.classList.toggle('bn',lang==='bn');
   document.querySelectorAll('[data-t]').forEach(el=>{const v=L[el.dataset.t]; if(v==null)return; el.hasAttribute('data-html')?el.innerHTML=v:el.textContent=v;});
-  $('#q').placeholder=L.search;
-  $('#steps').innerHTML=L.steps.map((s,i)=>`<li><i>${i+1}</i><span>${esc(s)}</span></li>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  chips(); render();
+  $('#board').innerHTML=GROUPS.map(g=>{
+    const list=ITEMS.filter(i=>i.g===g.id);
+    return `<section class="col${g.id==='track'?' wide':''}">
+      <div class="chead"><div class="gicon">${svg(g.icon)}</div><div><h2>${g[lang][0]}</h2><small>${list.length} · ${list.filter(i=>i.s==='live').length} ${lang==='bn'?'চালু':'live'}</small></div></div>
+      <div class="tiles">${list.map(i=>`<article class="tile ${i.s}" tabindex="0">
+        <div class="trow"><div class="mono">${esc(i.m)}</div><h3>${esc(i.n)}</h3><i class="dot ${i.s}"></i></div>
+        <div class="needs"><b>${L.needs}</b> ${esc(SHORT[i.m][lang==='bn'?1:0])}</div>
+        <div class="does">${esc(i[lang][0])}<ul>${i[lang][1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      </article>`).join('')}</div></section>`;
+  }).join('');
+  $('#prep').innerHTML=`<strong>${L.prepT}</strong>`+L.prep.map((p,k)=>`<span><i>${k+1}</i>${esc(p)}</span>`).join('');
 }
-function count(el,n){let c=0;const t=setInterval(()=>{c++;el.textContent=c;if(c>=n)clearInterval(t)},40)}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.lang){lang=b.dataset.lang;localStorage.setItem('ei-lang',lang);applyLang();}
-  else if(b.dataset.c){cat=b.dataset.c;chips();render();}
-  else if(b.dataset.s){st=b.dataset.s;chips();render();}
+  const b=e.target.closest('.lang button'); if(b){lang=b.dataset.lang;localStorage.setItem('ei-lang',lang);render();return;}
+  const t=e.target.closest('.tile'); if(t) t.classList.toggle('open');
 });
-$('#q').addEventListener('input',e=>{q=e.target.value;render();});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tile'); if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.classList.toggle('open');}});
 $('#yr').textContent=new Date().getFullYear();
-applyLang();
-count($('#sTotal'),ITEMS.length);count($('#sLive'),ITEMS.filter(i=>i.s==='live').length);count($('#sAdd'),ITEMS.filter(i=>i.s==='add').length);
+render();
 </script>
 </body>
 </html>
